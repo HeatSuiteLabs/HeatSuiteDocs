@@ -2,6 +2,8 @@ Here is a list of publications using HeatSuite.
 
 ## Peer-Reviewed Publications
 
+Souilla L, Lefebvre K, Kaiser D, Gagnon D, Ravanelli N. In situ environmental, physiological, perceptual and behavioral responses of older adults during a heatwave. *Environmental Research: Health*, 2026. doi: [10.1088/2752-5309/aecd14](https://doi.org/10.1088/2752-5309/aecd14)
+
 Guzmán-Echavarría G,  Middel A, Ravanelli N, Rosales Chavez JB, Caldwell AR, Metzler C, Rentz K, Munoz M, Guardaro M, Vanos J. Who Can Avoid the Heat? Inter-Individual Differences in 24-hr Heat Exposure Reveal Disparities in Heat Adaptation and Stress. *GeoHealth*, 2026. doi: [10.1029/2026GH001914](https://doi.org/10.1029/2026GH001914)
 
 Ravanelli N, Lefebre K, Mornas A, Gagnon D. Evaluating compliance with HeatSuite for monitoring in situ physiological and perceptual responses and personal environmental exposure. *npj-Digital Medicine*, 2025. doi: [10.1038/s41746-025-01608-z](https://doi.org/10.1038/s41746-025-01608-z)
