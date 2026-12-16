@@ -28,6 +28,8 @@ Register participants, assign smartwatches and published profiles, and manage mo
 
 Manage options for the whole deployment, including compliance monitoring, stale-sync alerts, wearable uptime, and Bangle.js2 software checks. This page also contains tools for exporting deployment data, reprocessing watch files, and maintaining certificates and credentials. See [Compliance Monitoring](compliance.md#cloud-settings) for monitoring settings.
 
+Use **Provision Device** to generate a setup QR code for an environmental node. See [Connect a node to HeatSuite Cloud](../nodes/connect-to-cloud.md) for the setup and verification steps.
+
 ## Node Firmware Installer
 
 Install firmware on a supported HeatSuite node over USB. Choose the device type and firmware version, then select **Install** in a compatible browser such as Chrome or Edge. Use **Changelog** to review the firmware changes.

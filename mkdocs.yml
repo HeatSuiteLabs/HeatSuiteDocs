@@ -51,6 +51,7 @@ nav:
   - Environmental Nodes:
     - Introduction: nodes/index.md
     - Primary Node Assembly: nodes/node-primary-build.md
+    - Connect to HeatSuite Cloud: nodes/connect-to-cloud.md
     - Supported Devices: nodes/supported-devices.md
     - Data Handling: nodes/data-handling.md
   - HeatSuite Cloud:
@@ -88,6 +89,7 @@ markdown_extensions:
 # Optional: enable MathJax for arithmatex (kept minimal)
 extra_javascript:
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+  - assets/javascripts/watch-app-versions.js
 
 copyright: |
   &copy; 2026 <a href="https://github.com/nravanelli" target="_blank" rel="noopener">Nicholas Ravanelli</a>

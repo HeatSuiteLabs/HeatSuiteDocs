@@ -2,6 +2,8 @@
 
 The HeatSuite platform contains Environmental Nodes which conduct various tasks, including monitoring the local environment, communicating with wearable devices for various tasks, the localization of users, and communication with the HeatSuite Cloud Instance. This documentation will give you an overview of what the nodes do and how to assemble them.
 
+If your node is ready to configure, see [Connect a node to HeatSuite Cloud](connect-to-cloud.md).
+
 ## Types of Nodes
 
 At present, we have two primary nodes in the HeatSuite platform: Primary and and Secondary Nodes. The Primary nodes are the central points of contact for all devices within the HeatSuite ecosystem. The secondary nodes, previously called satellite nodes, are stripped down versions of the Primary nodes, and communicate directly with one paired Primary node for submitting data. 

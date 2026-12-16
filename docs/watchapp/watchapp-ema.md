@@ -12,6 +12,14 @@ Short answer, anything! As HeatSuite was designed to be a researcher first tool,
 
 Adding EMA to the watch app requires you to simply upload a properly formatted heatsuite.survey.json file to the watch. This is done during the HeatSuite app installation on the Bangle.js2. If you want to add in additional programmatic "nudging", you will need to include the survey task in your heatsuite.tasks.json file ([how do I do that?](watchapp-tasks.md)).
 
+## Going back during a survey
+
+Starting in HeatSuite v0.20, the red **Back** arrow returns the participant to the immediately previous question in the current survey. The arrow appears on both the question screen and the response screen once there is a previous question, including when the current question is a follow-up. It disappears on the revisited question until the participant answers again.
+
+The watch saves each response when the participant submits it. If they go back and answer again, the watch adds a new record and keeps the original response in the survey data. If the watch reports a save failure, it returns to the same response screen after the participant dismisses the message so they can try again.
+
+Back is automatic in v0.20. To try it with both scroll and numeric responses, use the [v0.20 example survey](https://github.com/HeatSuiteLabs/BangleApps/blob/99b2ffe3a568a0edfae0e199215f515c76504e7a/apps/heatsuite/example.survey.json).
+
 ## Formatting heatsuite.survey.json
 
 Below is an example of a heatsuite.survey.json file with one question, with two available languages that you can use to build your EMA questions from:
@@ -22,9 +30,7 @@ Below is an example of a heatsuite.survey.json file with one question, with two 
     "en_GB":"English (GB)",
     "fr_CA":"Francais (CA)"
     },
-"settings":{
-
-}
+"settings":{},
 "questions":[{
     "key":"comfort",
     "followup": false,
@@ -32,7 +38,6 @@ Below is an example of a heatsuite.survey.json file with one question, with two 
         "en_GB":"Thermal comfort?",
         "fr_CA":"Confort thermique?"
         },
-    "tod":[[0,2359]],
     "oncePerDay": true,
     "orderFix":false,
     "options": { 
@@ -52,8 +57,7 @@ Below is an example of a heatsuite.survey.json file with one question, with two 
                     },
                 "value":1,
                 "color":"#ffffff",
-                "btnColor":"#ff0019",
-                "next": "uc_reason"
+                "btnColor":"#ff0019"
                 }]
         }
     }]
@@ -73,14 +77,18 @@ Lets break it down.
     "fr_CA":"Francais (CA)"
     }
 ```
-`supported` is object `{}` which contains all supported languages for your EMA. You must include all supported languages here as `key:value` with the key being the identifier (e.g. `en_GB`) and the value being the descriptor (e.g. `English (GB)`). The user will be able to select their prefered language within `Settings->Apps->HeatSuite`. HeatSuite recommends following the language convention used within [BangleApps locales.js](https://github.com/espruino/BangleApps/blob/master/apps/locale/locales.js). 
+List your survey languages in `supported` as an object mapping locale codes to display names, or as an array of locale codes. Participants select their language under **Settings → Apps → HeatSuite → Language**. Survey-only languages such as `fr_CA` appear there even when the watch uses English for the HeatSuite interface.
 
-As of v0.12, non-latin font types are supported through the [`fontall`](https://banglejs.com/apps/?id=fontall) application which broadly includes Simplified Chinese, Japanese, Russian, Korean, etc. To include these, you must include your desired supported language as follows:
+For a survey language that requires international fonts, use a locale code with the `_INTL` suffix, such as `zh_CN_INTL` for Simplified Chinese. Use the same code in `supported` and in the question and response translations.
+
 ```json
-"cn_INTL" : "Chinese"
-//the prefix to the key is irrelevant, but the suffix must be _INTL
+"supported": {
+    "en_GB": "English (GB)",
+    "zh_CN_INTL": "Simplified Chinese"
+}
 ```
-This, however, requires about **~2mb of flash space**. The `fontall` app is only made a dependency during installation of the HeatSuite app when it detects an `*_INTL` language included within the supported object.
+
+In v0.19 and later, enable **Install international fonts (~2 MB)** in the installer's **Settings** tab to install `fontall`. This installer option controls the font dependency. International survey languages are available in the watch's Language menu when font support is loaded. [HeatSuite language setup](https://github.com/HeatSuiteLabs/BangleApps/blob/99b2ffe3a568a0edfae0e199215f515c76504e7a/apps/heatsuite/README.md#installing-and-selecting-languages)
 
 ## Questions
 ```json
@@ -164,7 +172,7 @@ With HeatSuite watch app **v0.12** and above, you now have the option to chose b
 * `nextButtonFont` (optional, default is `"15%"`): The font size used for the next button.
 * `nextButtonLabel` (optional, default is `">>"`): The text shown on the next button.
 * `nextButtonColor` (optional, default is `"#0f0"`): The background color of the next button.
-* `responseHeaderHeight` (optional, default is `30`): The height, in pixels, reserved for the question text shown above the response options.
+* `responseHeaderHeight` (optional, default is `30`): The height, in pixels, reserved for the question text shown above the response options. In v0.20, the Bangle.js 2 uses a minimum of 24 pixels when this header includes the Back arrow.
 * `responseFontSize` (optional, default is `24`): The font size used for response option text when using standard/non-international fonts.
 * `responseMinFontSize` (optional, default is `14`): The smallest font size allowed when automatically shrinking standard response text to fit the screen.
 * `intlResponseFontSize` (optional, default is `2`): The font size used for response option text when using international fonts.

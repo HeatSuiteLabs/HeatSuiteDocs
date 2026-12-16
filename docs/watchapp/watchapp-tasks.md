@@ -72,11 +72,24 @@ Lets break it down for the `Blood Pressure` task:
 + `btInfo`: (optional) Contains an object `{}` with details about the bluetooth device and what filters are needed for a connection.
 + `options`: (optional) Task-specific options that can be defined to modify the task.
 
+### Schedule reminders by day of week
+
+In HeatSuite v0.20 and later, add an optional `dow` array alongside `tod` in a task’s `heatsuite.tasks.json` entry. These fields schedule reminders at 09:00 and 15:00 on Mondays, Wednesdays and Fridays in the watch’s local time.
+
+```json
+{
+    "tod": [900, 1500],
+    "dow": [1, 3, 5]
+}
+```
+
+Use `0` for Sunday through `6` for Saturday. Omit `dow` to allow reminders every day, or use `"dow": []` to turn off scheduled reminders for that task. The task remains available from the watch’s task list.
+
 ## What tasks are immediately available?
 
 In the current HeatSuite Watch App version, the following tasks have already been embedded and examples are provided for inclusion in the `heatsuite.tasks.json` file:
 
-- [Blood Pressure](#blood-pressure) (requires A&D Medical UA651-BLE)
+- [Blood Pressure](#blood-pressure) (requires an A&D Medical UA-651BLE or, from v0.18, a UA-1200BLE)
 - [Oral Temperature](#oral-temperature) (requires custom BLE dongle)
 - [Body Composition](#body-composition) (requires Xiaomi Mi Scale 2)
 - [Mictruition](#mictruition)
@@ -155,6 +168,8 @@ Example task object for Ecological Momentary Assessments where you want to progr
 ### 5x Sit to Stand
 
 The **Five Times Sit-to-Stand Test (5xSTS)** is a simple functional assessment used to evaluate lower limb strength, balance, and mobility. In this test, participants sit in a standard-height chair without armrests, cross their arms over their chest, and are instructed to stand up and sit down five times as quickly and safely as possible. The total time taken to complete the five repetitions is recorded. The test provides an objective measure of functional lower-body performance and is widely used in clinical, geriatric, and exercise physiology settings.
+
+In HeatSuite v0.20, the watch starts timing when it shows the start prompt and gives one longer vibration. Wait for that cue before beginning the repetitions.
 
 *NOTE*: Validation ongoing - use at your own risk.
 

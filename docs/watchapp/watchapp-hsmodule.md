@@ -10,6 +10,16 @@ const modHS = require('HSModule');
 
 ## Functions
 
+### `t(key, params)`
+
+From HeatSuite v0.19, use `modHS.t` to look up interface messages in the selected watch language. Missing translations fall back to English. If the key is missing from both dictionaries, the function returns the key itself. Pass an optional object to fill placeholders in a message.
+
+```js
+modHS.t('bletemp.remaining', { seconds: 30 });
+```
+
+See the [watch app translation guide](https://github.com/HeatSuiteLabs/BangleApps/blob/99b2ffe3a568a0edfae0e199215f515c76504e7a/apps/heatsuite/README.md#adding-a-translation) for dictionary files and locale registration.
+
 ### `saveDataToFile(task, fileID, data)`
 
 **Description:** saves data to a file, and updates the cache with the last time the task was complete.
